@@ -59,6 +59,12 @@ Ask the assistant:
 Compare the returned tools with the [live catalog](https://api.eucompliance.tools/agents.json).
 The free router selects catalog entries; it does not execute the selected tools.
 
+For a dedicated invoice integration, the [free Python MCP example](examples/README.md#the-same-free-step-through-mcp)
+selects `prepare_invoice_to_pay_eu` locally, without passing the full catalog into a model
+prompt. It uses the public endpoint and a fixed fictional invoice, not a production document.
+The Registry entry's metadata version `1.7.1` adds discovery/icon metadata; the MCP
+runtime still reports `1.7.0`. These versions describe different artifacts.
+
 ## What is free and what is paid
 
 | Workflow | Charging |

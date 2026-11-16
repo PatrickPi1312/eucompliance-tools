@@ -59,10 +59,28 @@ free quotas still apply: HTTP 402, 429, other errors and timeouts stop without a
 
 ## The same free step through MCP
 
-Use `prepare_invoice_to_pay_eu` with the fields from `synthetic_request()` in the script.
-Send **one** document field, `invoice_xml`; omit `document_base64` entirely. The free
-result uses `eligible_for_paid_dossier`, not a payment-approval flag. An ordinary MCP
-client can use the free tool but does not automatically pay for other tools.
+The [runnable MCP version](mcp_invoice_precheck.py) uses the official Python SDK and
+the same synthetic fields. From a reviewed checkout, use Python 3.11+ and an isolated
+environment (the commands below are for macOS/Linux):
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'mcp==2.0.0' 'httpx2==2.16.0'
+.venv/bin/python examples/mcp_invoice_precheck.py
+.venv/bin/python examples/mcp_invoice_precheck.py --missing-trusted-payee
+```
+
+The [MCP handshake](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)
+and `tools/list` run over Streamable HTTP. The example downloads the catalog into
+Python, selects the exact `prepare_invoice_to_pay_eu` tool and does not put the full
+list into a model prompt. It sends **one** document field (`invoice_xml`) and checks
+the structured result, not the HTTP status alone. Changed destinations, payment
+headers, other tool calls and a second call fail closed. No model, wallet or signer
+is involved. Both outcomes were verified on the live **free** MCP tool on 16 November
+2026; this does not charge for, check or authorize any invoice payment.
+
+Run the request-guard tests locally with
+`.venv/bin/python -m unittest examples.test_mcp_invoice_precheck -v`.
 
 For production, the [XML/batch buyer adapter](../integrations/invoice_guard/README.md)
 requires the buyer's authorized transport, exact per-call and total budgets, trusted

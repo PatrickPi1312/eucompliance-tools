@@ -116,6 +116,11 @@ def check_synthetic_invoice(*, missing_trusted_payee=False):
         json.dumps(data, allow_nan=False)
     except (ValueError, UnicodeError, RecursionError):
         raise PrecheckError("Invalid UTF-8 JSON; check stopped.") from None
+    return summarize_precheck(data, body)
+
+
+def summarize_precheck(data, body):
+    """Validate the same preparation contract on either HTTP or MCP."""
     if (not isinstance(data, dict) or data.get("contract") != CONTRACT
             or data.get("chargeable") is not False
             or type(data.get("eligible_for_paid_dossier")) is not bool

@@ -72,6 +72,7 @@ run VIES, sanctions or the full invoice validation. Both outcomes report `paid_c
 Requests are subject to the existing free quota; errors stop without retries.
 
 [Expected results, safety limits and offline tests](examples/README.md) ·
+[Runnable MCP variant](examples/README.md#the-same-free-step-through-mcp) ·
 [Buyer-controlled paid integration](integrations/invoice_guard/README.md)
 
 ## Add the MCP server
