@@ -90,8 +90,15 @@ receipt issuer, private journal and result verification. A completed dossier cos
 
 ## Offline regression tests
 
+For applications that control model tool binding, the
+[three-tool invoice selection helper](../docs/invoice-toolset.md) retains the full
+definitions for preparation, dossier and receipt verification. It reduces the
+local model-facing view, not the initial `tools/list` network response, and does
+not call a tool or authorize spending. The walkthrough includes exact byte
+measurements and a discovery-only SDK example.
+
 ```sh
-python3 -m unittest examples.test_invoice_precheck examples.test_pay_and_call -v
+python3 -m unittest examples.test_invoice_precheck examples.test_pay_and_call examples.test_invoice_toolset -v
 ```
 
 All network openers are mocked. Cases cover both outcomes, changed/paid URL refusal,

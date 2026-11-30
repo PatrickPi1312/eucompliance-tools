@@ -19,6 +19,10 @@ tools are free, and `funding_qr` is explicitly HTTP-only at $0.005.
 
 ## Invoice Guard Pilot — separate business offer, on request
 
+- Client-side invoice tool selection, complete schemas for three workflow tools:
+  https://github.com/PatrickPi1312/eucompliance-tools/blob/main/docs/invoice-toolset.md
+  Discovery-only example; reduces the model-facing view, not the full catalog download.
+  No tool call, model request or payment authorization.
 - Free executable synthetic input example, no wallet or payment:
   https://github.com/PatrickPi1312/eucompliance-tools/blob/main/examples/README.md
   Demonstrates eligible preparation and missing-trusted-payee hold; not full validation or approval.

@@ -65,6 +65,11 @@ prompt. It uses the public endpoint and a fixed fictional invoice, not a product
 The Registry entry's metadata version `1.7.1` adds discovery/icon metadata; the MCP
 runtime still reports `1.7.0`. These versions describe different artifacts.
 
+If your application controls model tool binding, use the
+[invoice selection helper](docs/invoice-toolset.md) to pass only the three complete
+invoice definitions to that adapter. It performs no tool calls or payments. The
+initial catalog download and standard clients' visibility are unchanged.
+
 ## What is free and what is paid
 
 | Workflow | Charging |

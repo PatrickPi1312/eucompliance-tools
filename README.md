@@ -75,6 +75,11 @@ Requests are subject to the existing free quota; errors stop without retries.
 [Runnable MCP variant](examples/README.md#the-same-free-step-through-mcp) ·
 [Buyer-controlled paid integration](integrations/invoice_guard/README.md)
 
+For an invoice-only model integration, the [three-tool selection helper](docs/invoice-toolset.md)
+retains complete schemas for preparation, dossier and receipt verification before model
+handoff. The measured compact JSON view is 91.02% smaller than the full catalog; the
+initial catalog download is unchanged. Discovery and selection make no tool calls.
+
 ## Add the MCP server
 
 Claude Code:
