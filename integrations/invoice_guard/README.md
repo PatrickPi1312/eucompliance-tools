@@ -26,6 +26,11 @@ The transport is supplied by the buyer; no purchase occurs on import or by runni
 the example module. A working buyer transport and explicit spending authority
 are prerequisites, not capabilities manufactured by this adapter.
 
+For MCP transports, the [result conversion example](../../docs/mcp-invoice-results.md)
+maps resolved `CallToolResult` data to `Reply` without promoting text or a transport
+HTTP 200 into an approved dossier. Nine offline tests also cover the journal's
+no-second-purchase behavior after error or ambiguous delivery.
+
 ## Wire it into your workflow
 
 Copy this `invoice_guard` package into your integration. Python 3.10+ is required.
@@ -171,7 +176,7 @@ From the repository root:
 ```sh
 python3 -m unittest integrations.invoice_guard.test_adapter \
   integrations.invoice_guard.test_crypto_contract \
-  integrations.invoice_guard.test_batch -v
+  integrations.invoice_guard.test_batch integrations.invoice_guard.test_mcp_result -v
 ```
 
 The core tests use synthetic fixtures and an explicitly test-only HMAC verifier to

@@ -72,6 +72,11 @@ initial catalog download and standard clients' visibility are unchanged.
 
 ## What is free and what is paid
 
+Implementing your own MCP transport? The [invoice result conversion example](docs/mcp-invoice-results.md)
+preserves structured data and tool errors for the existing buyer adapter. HTTP 200
+alone is insufficient; the signed dossier still needs full validation. Offline
+tests cover failed/ambiguous delivery without a repeated purchase.
+
 | Workflow | Charging |
 |---|---|
 | Tool discovery, `recommend_agent_tool`, the published preparation tools and receipt verification | Free; applicable abuse/rate limits still apply |

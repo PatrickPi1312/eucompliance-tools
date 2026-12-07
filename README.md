@@ -75,6 +75,11 @@ Requests are subject to the existing free quota; errors stop without retries.
 [Runnable MCP variant](examples/README.md#the-same-free-step-through-mcp) ·
 [Buyer-controlled paid integration](integrations/invoice_guard/README.md)
 
+For MCP transport authors, the [result conversion example](docs/mcp-invoice-results.md)
+preserves tool errors and structured data before the invoice adapter's verification.
+Its offline cases show errors, payment requirements and text-only responses staying
+on hold without a second purchase; it is not a wallet or a payment implementation.
+
 For an invoice-only model integration, the [three-tool selection helper](docs/invoice-toolset.md)
 retains complete schemas for preparation, dossier and receipt verification before model
 handoff. The measured compact JSON view is 91.02% smaller than the full catalog; the

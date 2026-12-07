@@ -19,6 +19,9 @@ tools are free, and `funding_qr` is explicitly HTTP-only at $0.005.
 
 ## Invoice Guard Pilot — separate business offer, on request
 
+- MCP result-to-adapter example and offline error/reconciliation cases:
+  https://github.com/PatrickPi1312/eucompliance-tools/blob/main/docs/mcp-invoice-results.md
+  Pure local result conversion; no text-JSON fallback, calls, signer or retries.
 - Client-side invoice tool selection, complete schemas for three workflow tools:
   https://github.com/PatrickPi1312/eucompliance-tools/blob/main/docs/invoice-toolset.md
   Discovery-only example; reduces the model-facing view, not the full catalog download.
